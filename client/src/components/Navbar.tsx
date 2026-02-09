@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingCart } from "lucide-react";
+import { useCart } from "@/lib/cartContext";
 
 const navigationItems = [
   { label: "Home", path: "/" },
@@ -18,12 +19,11 @@ interface NavbarProps {
 export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
-
-  const isLight = variant === "light";
+  const { totalItems } = useCart();
 
   return (
     <>
-      <header className={`relative z-20 mx-auto mt-3 flex w-[calc(100%-24px)] max-w-[1251px] items-center justify-between p-3 ${isLight ? "bg-white" : "bg-white"} rounded-[100px]`}>
+      <header className="relative z-20 mx-auto mt-3 flex w-[calc(100%-24px)] max-w-[1251px] items-center justify-between p-3 bg-white rounded-[100px]">
         <Link href="/">
           <img
             className="w-[120px] sm:w-[150px] lg:w-[171px] h-auto cursor-pointer"
@@ -48,21 +48,39 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
           ))}
         </nav>
 
-        <img
-          className="hidden lg:block flex-shrink-0"
-          alt="Cart and icons"
-          src="/figmaAssets/frame-6.svg"
-          data-testid="img-cart-icons"
-        />
+        <div className="hidden lg:flex items-center gap-4">
+          <Link href="/cart">
+            <button className="relative p-2 hover:opacity-70 transition-opacity" data-testid="button-cart-desktop">
+              <ShoppingCart className="w-5 h-5 text-[#1f2524]" />
+              {totalItems > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 bg-[#f36202] text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center" data-testid="text-cart-count">
+                  {totalItems > 99 ? "99+" : totalItems}
+                </span>
+              )}
+            </button>
+          </Link>
+        </div>
 
-        <button
-          className="lg:hidden p-2"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-          data-testid="button-mobile-menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link href="/cart">
+            <button className="relative p-2" data-testid="button-cart-mobile">
+              <ShoppingCart className="w-5 h-5 text-[#1f2524]" />
+              {totalItems > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 bg-[#f36202] text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center">
+                  {totalItems > 99 ? "99+" : totalItems}
+                </span>
+              )}
+            </button>
+          </Link>
+          <button
+            className="p-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+            data-testid="button-mobile-menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </header>
 
       {mobileMenuOpen && (
@@ -88,9 +106,6 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
                 </Link>
               ))}
             </nav>
-            <div className="flex gap-4 mt-4 pt-4 border-t border-gray-100">
-              <img alt="Cart and icons" src="/figmaAssets/frame-6.svg" />
-            </div>
           </div>
         </>
       )}

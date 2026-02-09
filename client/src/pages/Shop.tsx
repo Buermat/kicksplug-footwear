@@ -1,30 +1,38 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { HeartIcon, StarIcon, SlidersHorizontal } from "lucide-react";
-
-const allProducts = [
-  { id: 1, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/d3b7bb92-fc2d-4c62-afc9-2d6c19fc711e-1-1.png", category: "sneakers" },
-  { id: 2, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/4-image-1-1.png", category: "sneakers" },
-  { id: 3, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/711fb8d8-3154-4376-a068-0d5439bd6b64-1-1.png", category: "running" },
-  { id: 4, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/11-image-1.png", category: "casual" },
-  { id: 5, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/image-14-1.png", category: "running" },
-  { id: 6, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/13-image-1.png", category: "casual" },
-  { id: 7, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/12-image-1.png", category: "sneakers" },
-  { id: 8, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/1-hero-image-1.png", category: "running" },
-  { id: 9, name: "Nike 03 Air Force", color: "01 COLOR", price: "\u20B5510.00", rating: 4.5, reviews: 125, image: "/figmaAssets/3-image-1.png", category: "casual" },
-];
+import { HeartIcon, StarIcon, SlidersHorizontal, ShoppingCart } from "lucide-react";
+import { allProducts } from "@/lib/products";
+import { useCart } from "@/lib/cartContext";
+import { useToast } from "@/hooks/use-toast";
 
 const categories = ["all", "sneakers", "running", "casual"];
 
 export const Shop = (): JSX.Element => {
   const [activeCategory, setActiveCategory] = useState("all");
+  const { addToCart } = useCart();
+  const { toast } = useToast();
 
   const filteredProducts = activeCategory === "all"
     ? allProducts
     : allProducts.filter((p) => p.category === activeCategory);
+
+  const handleQuickAdd = (productId: number) => {
+    const product = allProducts.find((p) => p.id === productId);
+    if (!product) return;
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      price: product.price,
+      priceDisplay: product.priceDisplay,
+      image: product.image,
+      size: product.sizes[Math.floor(product.sizes.length / 2)],
+    });
+    toast({ title: "Added to cart!", description: `${product.name} added. View your cart to change size.` });
+  };
 
   return (
     <div className="bg-white w-full overflow-x-hidden">
@@ -100,18 +108,20 @@ export const Shop = (): JSX.Element => {
                     </Button>
                   </div>
 
-                  <div className="flex-1 flex items-center justify-center mb-6 sm:mb-10">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full max-w-[357px] h-[160px] sm:h-[194px] object-cover"
-                    />
-                  </div>
+                  <Link href={`/product/${product.id}`}>
+                    <div className="flex-1 flex items-center justify-center mb-6 sm:mb-10 cursor-pointer">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="w-full max-w-[357px] h-[160px] sm:h-[194px] object-cover hover:scale-105 transition-transform"
+                      />
+                    </div>
+                  </Link>
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2 sm:gap-3">
                       <span className="font-semibold text-[#1f2524] text-xl sm:text-2xl">
-                        {product.price}
+                        {product.priceDisplay}
                       </span>
                       <div className="flex items-center gap-1">
                         <StarIcon className="w-5 h-5 sm:w-[25px] sm:h-[24px] fill-current text-yellow-400" />
@@ -125,8 +135,10 @@ export const Shop = (): JSX.Element => {
                     <Button
                       variant="outline"
                       className="h-auto gap-2 px-5 py-2.5 sm:py-3 rounded-full border-2 border-[#1f252417] hover:bg-transparent w-full sm:w-auto"
+                      onClick={() => handleQuickAdd(product.id)}
                       data-testid={`button-add-cart-${product.id}`}
                     >
+                      <ShoppingCart className="w-4 h-4" />
                       <span className="font-semibold text-[#1f2524] text-sm sm:text-base whitespace-nowrap">
                         Add to Cart
                       </span>
