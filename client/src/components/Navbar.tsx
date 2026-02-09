@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ShoppingCart, Heart, User } from "lucide-react";
 import { useCart } from "@/lib/cartContext";
+import { useWishlist } from "@/lib/wishlistContext";
 
 const navigationItems = [
   { label: "Home", path: "/" },
@@ -20,6 +21,7 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const { totalItems } = useCart();
+  const { totalWishlist } = useWishlist();
 
   return (
     <>
@@ -49,8 +51,13 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
         </nav>
 
         <div className="hidden lg:flex items-center gap-2">
-          <button className="w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center hover:opacity-70 transition-opacity" data-testid="button-wishlist-desktop">
-            <Heart className="w-5 h-5 text-[#1f2524]" />
+          <button className="relative w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center hover:opacity-70 transition-opacity" data-testid="button-wishlist-desktop">
+            <Heart className={`w-5 h-5 transition-all ${totalWishlist > 0 ? "fill-[#f36202] text-[#f36202]" : "text-[#1f2524]"}`} />
+            {totalWishlist > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 bg-[#f36202] text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center" data-testid="text-wishlist-count">
+                {totalWishlist > 99 ? "99+" : totalWishlist}
+              </span>
+            )}
           </button>
           <Link href="/cart">
             <button className="relative w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center hover:opacity-70 transition-opacity" data-testid="button-cart-desktop">
@@ -68,8 +75,13 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <button className="p-2 hover:opacity-70 transition-opacity" data-testid="button-wishlist-mobile">
-            <Heart className="w-5 h-5 text-[#1f2524]" />
+          <button className="relative p-2 hover:opacity-70 transition-opacity" data-testid="button-wishlist-mobile">
+            <Heart className={`w-5 h-5 transition-all ${totalWishlist > 0 ? "fill-[#f36202] text-[#f36202]" : "text-[#1f2524]"}`} />
+            {totalWishlist > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 bg-[#f36202] text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center">
+                {totalWishlist > 99 ? "99+" : totalWishlist}
+              </span>
+            )}
           </button>
           <Link href="/cart">
             <button className="relative p-2" data-testid="button-cart-mobile">

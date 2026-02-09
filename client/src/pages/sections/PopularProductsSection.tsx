@@ -1,4 +1,5 @@
-import { ArrowRightIcon, HeartIcon, StarIcon, ShoppingCart } from "lucide-react";
+import { ArrowRightIcon, StarIcon, ShoppingCart } from "lucide-react";
+import { HeartButton } from "@/components/HeartButton";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -64,13 +65,7 @@ export const PopularProductsSection = (): JSX.Element => {
                     </p>
                   </div>
 
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="w-12 h-12 sm:w-14 sm:h-14 hover:bg-transparent"
-                  >
-                    <HeartIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </Button>
+                  <HeartButton productId={product.id} />
                 </div>
 
                 <Link href={`/product/${product.id}`}>

@@ -4,7 +4,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { HeartIcon, StarIcon, SlidersHorizontal, ShoppingCart } from "lucide-react";
+import { StarIcon, SlidersHorizontal, ShoppingCart } from "lucide-react";
+import { HeartButton } from "@/components/HeartButton";
 import { allProducts } from "@/lib/products";
 import { useCart } from "@/lib/cartContext";
 import { useToast } from "@/hooks/use-toast";
@@ -98,14 +99,7 @@ export const Shop = (): JSX.Element => {
                         {product.color}
                       </p>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="w-12 h-12 sm:w-14 sm:h-14 hover:bg-transparent"
-                      data-testid={`button-wishlist-${product.id}`}
-                    >
-                      <HeartIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                    </Button>
+                    <HeartButton productId={product.id} />
                   </div>
 
                   <Link href={`/product/${product.id}`}>

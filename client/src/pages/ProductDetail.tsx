@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { getProductById } from "@/lib/products";
 import { useCart } from "@/lib/cartContext";
 import { StarIcon, Minus, Plus, ArrowLeft, ShoppingCart, Check } from "lucide-react";
+import { HeartButton } from "@/components/HeartButton";
 import { useToast } from "@/hooks/use-toast";
 
 export const ProductDetail = (): JSX.Element => {
@@ -90,9 +91,12 @@ export const ProductDetail = (): JSX.Element => {
               <span className="inline-block bg-[#1d4840]/10 text-[#1d4840] font-semibold text-xs uppercase tracking-wider px-3 py-1.5 rounded-full w-fit mb-4" data-testid="text-category">
                 {product.category}
               </span>
-              <h1 className="font-bold text-[#1f2524] text-2xl sm:text-3xl lg:text-4xl mb-2" data-testid="text-product-name">
-                {product.name}
-              </h1>
+              <div className="flex items-start justify-between gap-4">
+                <h1 className="font-bold text-[#1f2524] text-2xl sm:text-3xl lg:text-4xl mb-2" data-testid="text-product-name">
+                  {product.name}
+                </h1>
+                <HeartButton productId={product.id} size="lg" />
+              </div>
               <p className="font-medium text-[#1f2524]/60 text-base mb-4" data-testid="text-product-color">{product.color}</p>
 
               <div className="flex items-center gap-3 mb-6">
