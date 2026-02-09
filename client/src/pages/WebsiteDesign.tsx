@@ -7,123 +7,88 @@ import { LatestProductsSection } from "./sections/LatestProductsSection";
 import { PopularProductsSection } from "./sections/PopularProductsSection";
 import { PromotionalBannerSection } from "./sections/PromotionalBannerSection";
 
-const collectionImages = [
-  {
-    src: "/figmaAssets/5-image-1.png",
-    alt: "Element image",
-    containerClass:
-      "w-full lg:w-[400px] h-[480px] flex items-center justify-center bg-[#f7f7f7] rounded-3xl overflow-hidden",
-    imageClass: "h-[606px] ml-[-97px] w-[429px] object-cover",
-  },
-  {
-    type: "signup",
-    containerClass: "w-full lg:w-[400px] h-[481px] flex flex-col gap-[23px]",
-  },
-  {
-    src: "/figmaAssets/10-image-1.png",
-    alt: "Element image",
-    containerClass:
-      "w-full lg:w-[398px] h-[480px] relative rounded-3xl overflow-hidden",
-    imageClass:
-      "absolute top-[calc(50.00%_-_240px)] left-[calc(50.00%_-_199px)] w-[398px] h-[480px] object-cover",
-  },
-];
-
 const signupImages = [
-  {
-    src: "/figmaAssets/mask-group.png",
-    alt: "Mask group",
-    className: "absolute top-0 left-0 w-[133px] h-[229px]",
-  },
-  {
-    src: "/figmaAssets/mask-group-1.png",
-    alt: "Mask group",
-    className: "left-[133px] absolute top-0 w-[133px] h-[229px]",
-  },
-  {
-    src: "/figmaAssets/mask-group-2.png",
-    alt: "Mask group",
-    className: "left-[266px] absolute top-0 w-[133px] h-[229px]",
-  },
+  { src: "/figmaAssets/mask-group.png", alt: "Mask group" },
+  { src: "/figmaAssets/mask-group-1.png", alt: "Mask group" },
+  { src: "/figmaAssets/mask-group-2.png", alt: "Mask group" },
 ];
 
 export const WebsiteDesign = (): JSX.Element => {
   return (
-    <div className="bg-white w-full min-w-[1440px] relative">
+    <div className="bg-white w-full overflow-x-hidden">
       <HeroBannerSection />
 
-      <section className="w-full relative py-12">
-        <div className="max-w-[1247px] mx-auto px-4">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="[font-family:'Poppins',Helvetica] font-semibold text-[#1f2524] text-5xl tracking-[0] leading-[normal]">
+      <section className="w-full relative py-8 sm:py-12">
+        <div className="max-w-[1270px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <h2 className="font-semibold text-[#1f2524] text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
               Best Shoes Collection
             </h2>
 
             <Button
               variant="outline"
-              className="flex items-center justify-center gap-2 px-8 py-4 h-auto rounded-[100px] border-2 border-[#1f252417] hover:bg-transparent"
+              className="flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 h-auto rounded-[100px] border-2 border-[#1f252417] hover:bg-transparent flex-shrink-0"
             >
-              <span className="[font-family:'Poppins',Helvetica] font-semibold text-[#1f2524] text-base tracking-[0] leading-[normal]">
+              <span className="font-semibold text-[#1f2524] text-sm sm:text-base">
                 Explore More
               </span>
-              <ArrowRightIcon className="w-6 h-6" />
+              <ArrowRightIcon className="w-5 h-5 sm:w-6 sm:h-6" />
             </Button>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-[25px]">
-            {collectionImages.map((item, index) => {
-              if (item.type === "signup") {
-                return (
-                  <div key={index} className={item.containerClass}>
-                    <Card className="h-[229px] relative rounded-3xl overflow-hidden border-0">
-                      <CardContent className="p-0 h-full relative">
-                        {signupImages.map((img, imgIndex) => (
-                          <img
-                            key={imgIndex}
-                            className={img.className}
-                            alt={img.alt}
-                            src={img.src}
-                          />
-                        ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <Card className="bg-[#f7f7f7] rounded-3xl overflow-hidden border-0">
+              <CardContent className="p-0 aspect-[4/5] sm:aspect-auto sm:min-h-[350px] lg:min-h-[480px] flex items-center justify-center">
+                <img
+                  className="w-full h-full object-cover"
+                  alt="Shoe collection"
+                  src="/figmaAssets/5-image-1.png"
+                />
+              </CardContent>
+            </Card>
 
-                        <div className="left-[calc(50.00%_-_69px)] w-[3px] h-[229px] bg-white absolute top-0" />
-                        <div className="left-[calc(50.00%_+_63px)] w-[3px] h-[229px] bg-white absolute top-0" />
-                        <div className="left-[calc(50.00%_-_200px)] w-[399px] h-[229px] bg-[#1f25244c] absolute top-0" />
-
-                        <div className="absolute top-[calc(50.00%_-_60px)] left-[calc(50.00%_-_145px)] w-[291px] [font-family:'Poppins',Helvetica] font-semibold text-white text-[40px] text-center tracking-[0] leading-[52px]">
-                          SIGN UP &amp; GET 30% OFF
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="w-full h-[229px] flex items-center justify-center bg-[#f7f7f7] rounded-3xl border-0">
-                      <CardContent className="p-0">
-                        <img
-                          className="mt-px h-[194px] ml-px w-[321px] object-cover"
-                          alt="Element image"
-                          src="/figmaAssets/9-image-1.png"
-                        />
-                      </CardContent>
-                    </Card>
+            <div className="flex flex-col gap-5">
+              <Card className="relative rounded-3xl overflow-hidden border-0 h-[200px] sm:h-[229px]">
+                <CardContent className="p-0 h-full relative">
+                  <div className="flex h-full">
+                    {signupImages.map((img, index) => (
+                      <img
+                        key={index}
+                        className="flex-1 h-full object-cover"
+                        alt={img.alt}
+                        src={img.src}
+                      />
+                    ))}
                   </div>
-                );
-              }
+                  <div className="absolute inset-0 bg-[#1f25244c]" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="font-semibold text-white text-2xl sm:text-[40px] text-center leading-tight sm:leading-[52px] px-4">
+                      SIGN UP & GET 30% OFF
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
 
-              return (
-                <Card key={index} className={item.containerClass + " border-0"}>
-                  <CardContent className="p-0 h-full relative flex items-center justify-center">
-                    {item.containerClass.includes("relative") && (
-                      <div className="absolute left-0 top-0 w-full h-full bg-[#f7f7f7] rounded-3xl" />
-                    )}
-                    <img
-                      className={item.imageClass}
-                      alt={item.alt}
-                      src={item.src}
-                    />
-                  </CardContent>
-                </Card>
-              );
-            })}
+              <Card className="bg-[#f7f7f7] rounded-3xl border-0 h-[200px] sm:h-[229px]">
+                <CardContent className="p-0 h-full flex items-center justify-center">
+                  <img
+                    className="max-h-[180px] sm:max-h-[194px] w-auto object-cover"
+                    alt="Shoe collection"
+                    src="/figmaAssets/9-image-1.png"
+                  />
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="bg-[#f7f7f7] rounded-3xl overflow-hidden border-0 md:col-span-2 lg:col-span-1">
+              <CardContent className="p-0 aspect-[4/5] sm:aspect-auto sm:min-h-[350px] lg:min-h-[480px] flex items-center justify-center">
+                <img
+                  className="w-full h-full object-cover"
+                  alt="Shoe collection"
+                  src="/figmaAssets/10-image-1.png"
+                />
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
