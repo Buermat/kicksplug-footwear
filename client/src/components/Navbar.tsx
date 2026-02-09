@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, ShoppingCart } from "lucide-react";
+import { Menu, X, ShoppingCart, Heart, User } from "lucide-react";
 import { useCart } from "@/lib/cartContext";
 
 const navigationItems = [
@@ -48,9 +48,12 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-2">
+          <button className="w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center hover:opacity-70 transition-opacity" data-testid="button-wishlist-desktop">
+            <Heart className="w-5 h-5 text-[#1f2524]" />
+          </button>
           <Link href="/cart">
-            <button className="relative p-2 hover:opacity-70 transition-opacity" data-testid="button-cart-desktop">
+            <button className="relative w-[44px] h-[44px] rounded-full bg-white flex items-center justify-center hover:opacity-70 transition-opacity" data-testid="button-cart-desktop">
               <ShoppingCart className="w-5 h-5 text-[#1f2524]" />
               {totalItems > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 bg-[#f36202] text-white text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center" data-testid="text-cart-count">
@@ -59,9 +62,15 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
               )}
             </button>
           </Link>
+          <button className="w-[44px] h-[44px] rounded-full bg-[#ffb500] flex items-center justify-center hover:opacity-70 transition-opacity" data-testid="button-profile-desktop">
+            <User className="w-5 h-5 text-white" />
+          </button>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
+          <button className="p-2 hover:opacity-70 transition-opacity" data-testid="button-wishlist-mobile">
+            <Heart className="w-5 h-5 text-[#1f2524]" />
+          </button>
           <Link href="/cart">
             <button className="relative p-2" data-testid="button-cart-mobile">
               <ShoppingCart className="w-5 h-5 text-[#1f2524]" />
@@ -72,6 +81,9 @@ export const Navbar = ({ variant = "light" }: NavbarProps): JSX.Element => {
               )}
             </button>
           </Link>
+          <button className="p-2 hover:opacity-70 transition-opacity" data-testid="button-profile-mobile">
+            <User className="w-5 h-5 text-[#1f2524]" />
+          </button>
           <button
             className="p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
