@@ -4,13 +4,22 @@
 A footwear e-commerce website built with React, Express, and TypeScript. The design was imported from Figma.
 
 ## Recent Changes
+- 2026-02-09: Created all navigation pages (About, Shop, Collection, FAQs, Contact) with shared Navbar/Footer components
+- 2026-02-09: Made site fully responsive across all screen sizes
 - 2025-02-09: Initial migration from Figma to Replit
 
+## Design System
+- **Primary color**: #1d4840 (dark teal/green)
+- **Orange accents**: #f36202, #ffb500
+- **Font**: Poppins (default via Tailwind config)
+- **Background**: White (#ffffff) with #f7f7f7 cards
+- **Text**: #1f2524
+
 ## Project Architecture
-- **Frontend**: React 18 with TypeScript, Tailwind CSS, shadcn/ui components, Framer Motion
+- **Frontend**: React 18 with TypeScript, Tailwind CSS, shadcn/ui components
 - **Backend**: Express.js with TypeScript
 - **Build Tool**: Vite 5
-- **Routing**: Wouter (client-side)
+- **Routing**: Wouter (client-side) - 6 pages: Home, About, Shop, Collection, FAQs, Contact
 - **State Management**: TanStack React Query
 - **Styling**: Tailwind CSS with shadcn/ui component library
 
@@ -18,10 +27,13 @@ A footwear e-commerce website built with React, Express, and TypeScript. The des
 ```
 client/          - React frontend
   src/
-    components/  - UI components (shadcn/ui)
-    pages/       - Page components
+    components/  - Shared components (Navbar, Footer, PageLayout, shadcn/ui)
+    pages/       - Page components (WebsiteDesign, About, Shop, Collection, FAQs, Contact)
+      sections/  - Homepage sections (HeroBanner, BestShoesCollection, PopularProducts, PromotionalBanner)
     hooks/       - Custom React hooks
     lib/         - Utility functions
+  public/
+    figmaAssets/ - Figma-exported images and SVGs
 server/          - Express backend
   index.ts       - Server entry point
   routes.ts      - API routes
@@ -30,4 +42,5 @@ shared/          - Shared types/schemas
 ```
 
 ## User Preferences
-- None recorded yet
+- Fully responsive design across mobile, tablet, and desktop
+- Maintain original Figma design aesthetic

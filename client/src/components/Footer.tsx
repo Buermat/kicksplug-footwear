@@ -27,7 +27,7 @@ const socialIcons = [
   { src: "/figmaAssets/frame-23.svg", alt: "Social Icon 3" },
 ];
 
-export const LatestProductsSection = (): JSX.Element => {
+export const Footer = (): JSX.Element => {
   return (
     <footer className="relative w-full bg-[#1f2524] py-12 sm:py-16 lg:py-28 px-4 sm:px-8 lg:px-[91px]">
       <div className="max-w-[1440px] mx-auto">
@@ -47,9 +47,13 @@ export const LatestProductsSection = (): JSX.Element => {
                   type="email"
                   placeholder="Enter your Email"
                   className="h-14 w-full sm:flex-1 bg-white/10 rounded-[100px] border-2 border-white/5 pl-6 font-medium text-white/85 text-base placeholder:text-white/85"
+                  data-testid="input-newsletter-email"
                 />
 
-                <Button className="h-14 w-full sm:w-[167px] bg-[#f36202] hover:bg-[#f36202]/90 rounded-[100px] font-semibold text-white text-base">
+                <Button
+                  className="h-14 w-full sm:w-[167px] bg-[#f36202] hover:bg-[#f36202]/90 rounded-[100px] font-semibold text-white text-base"
+                  data-testid="button-subscribe"
+                >
                   Subscribe
                 </Button>
               </div>
@@ -69,6 +73,7 @@ export const LatestProductsSection = (): JSX.Element => {
                 className="w-[140px] sm:w-[171px] h-auto"
                 alt="KicksPlug Logo"
                 src="/figmaAssets/group-1.png"
+                data-testid="img-footer-logo"
               />
 
               <p className="font-medium text-white/75 text-sm sm:text-base">
@@ -82,6 +87,7 @@ export const LatestProductsSection = (): JSX.Element => {
                     key={index}
                     href="#"
                     className="hover:opacity-80 transition-opacity"
+                    data-testid={`link-social-${index}`}
                   >
                     <img
                       className="w-12 h-12 sm:w-14 sm:h-14"

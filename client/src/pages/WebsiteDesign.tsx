@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { BestShoesCollectionSection } from "./sections/BestShoesCollectionSection";
 import { HeroBannerSection } from "./sections/HeroBannerSection";
-import { LatestProductsSection } from "./sections/LatestProductsSection";
 import { PopularProductsSection } from "./sections/PopularProductsSection";
 import { PromotionalBannerSection } from "./sections/PromotionalBannerSection";
+import { Footer } from "@/components/Footer";
 
 const signupImages = [
   { src: "/figmaAssets/mask-group.png", alt: "Mask group" },
@@ -96,7 +96,7 @@ export const WebsiteDesign = (): JSX.Element => {
       <BestShoesCollectionSection />
       <PopularProductsSection />
       <PromotionalBannerSection />
-      <LatestProductsSection />
+      <Footer />
     </div>
   );
 };
